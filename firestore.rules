@@ -1,0 +1,41 @@
+rules_version = '2';
+
+// Reglas de seguridad del Muro Interactivo.
+// - Cualquiera (incluso sin sesion) puede leer usuarios y publicaciones.
+// - Solo un usuario autenticado puede crear su propio perfil y sus propias publicaciones.
+// - Nada se puede editar ni borrar desde el cliente.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function correoDe(usuario) {
+      return usuario + '@muro-jezel.web';
+    }
+
+    match /usuarios/{usuario} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.auth.token.email == correoDe(usuario)
+        && request.resource.data.keys().hasOnly(['uid', 'usuario', 'nombre', 'apellido', 'creado'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.usuario == usuario
+        && request.resource.data.nombre is string
+        && request.resource.data.apellido is string
+        && request.resource.data.creado == request.time;
+      allow update, delete: if false;
+    }
+
+    match /publicaciones/{id} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['texto', 'autorUid', 'autorUsuario', 'autorNombre', 'fecha'])
+        && request.resource.data.autorUid == request.auth.uid
+        && request.auth.token.email == correoDe(request.resource.data.autorUsuario)
+        && request.resource.data.texto is string
+        && request.resource.data.texto.size() >= 1
+        && request.resource.data.texto.size() <= 280
+        && request.resource.data.autorNombre == get(/databases/$(database)/documents/usuarios/$(request.resource.data.autorUsuario)).data.nombre + ' ' + get(/databases/$(database)/documents/usuarios/$(request.resource.data.autorUsuario)).data.apellido
+        && request.resource.data.fecha == request.time;
+      allow update, delete: if false;
+    }
+  }
+}

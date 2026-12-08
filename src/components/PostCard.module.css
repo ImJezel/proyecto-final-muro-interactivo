@@ -1,0 +1,73 @@
+.tarjeta {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  transition: border-color 0.2s, transform 0.2s;
+  animation: entrar 0.35s ease-out;
+}
+.tarjeta:hover { border-color: #2c3d63; transform: translateY(-1px); }
+
+/* punto de la linea de tiempo */
+.tarjeta::before {
+  content: '';
+  position: absolute;
+  left: -27px;
+  top: 30px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--fondo);
+  border: 2px solid var(--acento);
+  box-shadow: 0 0 10px var(--acento-brillo);
+}
+
+.propia { box-shadow: inset 3px 0 0 var(--acento); }
+
+.avatar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+  box-shadow: 0 0 0 3px var(--superficie-2);
+}
+
+.cuerpo { min-width: 0; flex: 1; }
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.93rem;
+}
+
+.nombre { color: var(--texto); }
+.usuario { color: var(--acento); }
+.punto, .fecha { color: var(--texto-suave); font-size: 0.86rem; }
+
+.texto {
+  margin: 6px 0 0;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 560px) {
+  .tarjeta { padding: 14px; gap: 12px; }
+  .tarjeta::before { left: -21px; }
+  .avatar { width: 38px; height: 38px; font-size: 0.85rem; }
+}

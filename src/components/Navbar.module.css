@@ -1,0 +1,104 @@
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(10, 15, 28, 0.82);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--borde);
+}
+
+.contenido {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--texto);
+  letter-spacing: -0.01em;
+}
+.marca:hover { text-decoration: none; }
+
+.logo {
+  color: var(--acento);
+  text-shadow: 0 0 12px var(--acento-brillo);
+}
+
+.marcaAcento { color: var(--acento); }
+
+.enlaces {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.enlace {
+  color: var(--texto-suave);
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.93rem;
+}
+.enlace:hover { color: var(--texto); background: var(--superficie-2); text-decoration: none; }
+.activo { color: var(--texto); background: var(--superficie-2); }
+
+.boton {
+  background: var(--acento);
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  box-shadow: 0 0 18px var(--acento-brillo);
+}
+.boton:hover { background: var(--acento-fuerte); text-decoration: none; }
+
+.perfil {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 4px;
+  margin-left: 6px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  font-size: 0.88rem;
+}
+
+.mini {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.arroba { color: var(--texto-suave); }
+
+.salir {
+  background: none;
+  border: 1px solid var(--borde);
+  color: var(--texto-suave);
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+.salir:hover { color: var(--error); border-color: var(--error); }
+
+@media (max-width: 560px) {
+  .contenido { padding: 10px 14px; }
+  .marcaAcento, .arroba { display: none; }
+  .perfil { padding: 2px; margin-left: 0; }
+  .enlace { padding: 6px 9px; }
+}

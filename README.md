@@ -4,6 +4,8 @@
 
 Proyecto final de **Programación WEB** (ITLA, 2026-C-003) — Opción 1: *Muro Interactivo*.
 
+🌐 **Pruébalo en línea:** https://muro-interactivo-jezel.web.app (publicado en Firebase Hosting)
+
 ---
 
 ## 📝 Descripción
@@ -97,37 +99,27 @@ npm test          # pruebas de validaciones
 npm run build     # compila a dist/
 ```
 
-### Opción A — Con el Firebase Emulator Suite (sin cuenta de Firebase)
-
-Si no existe un archivo `.env` con la API key, la app se conecta sola a los emuladores
-usando el proyecto de demostración `demo-muro-jezel`.
+La app ya viene conectada al proyecto de Firebase **`muro-interactivo-jezel`** (Authentication con
+correo/contraseña + Cloud Firestore), así que basta con:
 
 ```bash
-# Terminal 1: emuladores (Auth :9099, Firestore :8080)
-npm run emuladores
-
-# Terminal 2: la aplicación en http://localhost:5173
-npm run dev
+npm run dev       # http://localhost:5173, usando el Firebase real
 ```
 
-### Opción B — Con un proyecto real de Firebase
+Para volver a publicar las reglas y el sitio en Firebase Hosting:
 
-1. Crea un proyecto en la [consola de Firebase](https://console.firebase.google.com/).
-2. Activa **Authentication → Correo electrónico/contraseña** y crea una base de datos **Cloud Firestore**.
-3. Registra una app web y copia sus datos:
-   ```bash
-   cp .env.example .env
-   # completa VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN,
-   # VITE_FIREBASE_PROJECT_ID y VITE_FIREBASE_APP_ID
-   ```
-4. Publica las reglas y, si quieres, el sitio:
-   ```bash
-   npx firebase-tools login
-   npm run build
-   npx firebase-tools deploy --only firestore:rules,hosting --project TU_PROYECTO
-   ```
+```bash
+npx firebase-tools login
+npm run deploy    # build + deploy --only hosting,firestore:rules
+```
 
-> Para forzar los emuladores aunque tengas un `.env`, usa `VITE_USE_EMULATORS=true`.
+### 🧪 Sin conexión, con el Firebase Emulator Suite
+
+```bash
+cp .env.example .env   # contiene VITE_USE_EMULATORS=true (proyecto demo-muro-jezel)
+npm run emuladores     # Terminal 1: Auth :9099, Firestore :8080
+npm run dev            # Terminal 2
+```
 
 ## 🔒 Reglas de seguridad
 

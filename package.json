@@ -10,7 +10,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test \"tests/*.test.js\"",
-    "emuladores": "npx firebase-tools emulators:start --project demo-muro-jezel"
+    "emuladores": "npx firebase-tools emulators:start --project demo-muro-jezel",
+    "deploy": "npm run build && npx firebase-tools deploy --only hosting,firestore:rules"
   },
   "dependencies": {
     "firebase": "^11.10.0",
